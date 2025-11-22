@@ -1,0 +1,147 @@
+CLEAN CODE PRINCIPLES FOR PYTHON
+=================================
+
+MEANINGFUL NAMES
+----------------
+- Names should reveal intention: Use 'elapsed_time_in_days' not 'd'
+- Avoid disinformation: Don't call something 'accounts_list' if it's not a list
+- Make meaningful distinctions: Avoid number-series naming (a1, a2)
+- Use pronounceable names: 'generation_timestamp' not 'genymdhms'
+- Use searchable names: Longer names for important variables
+- Avoid mental mapping: Clarity over cleverness
+- Class names: Nouns or noun phrases (Customer, Account, Parser)
+- Method names: Verbs or verb phrases (delete_page, save)
+- Pick one word per concept: fetch vs retrieve vs get - choose one
+- Use solution domain names: Computer science terms when appropriate
+- Use problem domain names: Business logic terms when appropriate
+- Add meaningful context: Prefix related variables (address_city, address_state)
+
+FUNCTIONS
+---------
+- Small: Functions should be very small (typically 5-20 lines)
+- Do one thing: Functions should do ONE thing, do it well, and do it only
+- One level of abstraction per function: Don't mix high and low-level concepts
+- Descriptive names: Long descriptive names are better than short cryptic ones
+- Function arguments: Ideal is zero, acceptable is 1-2, avoid more than 3
+- No side effects: Function name should match what it does
+- Command Query Separation: Functions should either do something or answer something
+- Prefer exceptions to returning error codes
+- Extract try/except blocks into separate functions
+- Don't repeat yourself (DRY): Eliminate duplication
+
+COMMENTS
+--------
+- Good code is self-documenting: Strive to make code clear without comments
+- When to comment: Explain WHY not WHAT
+- Legal comments: Copyright and licensing information
+- Informative comments: Explain obscure return values or regex
+- Warning of consequences: Alert about performance or side effects
+- TODO comments: Mark future work
+- Amplification comments: Emphasize importance of something seemingly inconsequential
+- Bad comments: Mumbling, redundant comments, misleading comments
+- Don't comment out code: Delete it; version control remembers
+- Don't keep journal comments: Version control handles history
+
+FORMATTING
+----------
+- Vertical formatting: Files should be 200-500 lines (smaller is better)
+- Newspaper metaphor: High-level concepts at top, details at bottom
+- Vertical openness: Use blank lines to separate concepts
+- Vertical density: Related code should appear vertically dense
+- Vertical distance: Related concepts should be close
+- Variable declarations: As close to usage as possible
+- Instance variables: Declared at top of class
+- Dependent functions: Caller above callee when possible
+- Horizontal formatting: Lines should be short (80-120 characters max)
+- Horizontal openness and density: Use whitespace to show relationships
+- Indentation: Consistent 4-space indentation
+- Team rules: Follow team's formatting conventions
+
+OBJECTS AND DATA STRUCTURES
+----------------------------
+- Data abstraction: Hide implementation details
+- Data/Object anti-symmetry: Objects hide data, expose operations; Data structures expose data, hide operations
+- Law of Demeter: Module shouldn't know about internals of objects it manipulates
+- Avoid train wrecks: obj.get_a().get_b().get_c() - violates encapsulation
+- Hybrid structures: Avoid half-object, half-data structure designs
+- Data Transfer Objects (DTO): Simple data structures for transferring data
+- Active Records: DTOs with navigation methods (save, find)
+
+ERROR HANDLING
+--------------
+- Use exceptions rather than return codes
+- Write try-except-else-finally first: Define scope of transaction
+- Use unchecked exceptions: Checked exceptions violate Open/Closed Principle
+- Provide context with exceptions: Include operation and failure type
+- Define exception classes in terms of caller's needs
+- Don't return None: Return empty collections or raise exception
+- Don't pass None: Avoid None as argument unless API expects it
+- Create informative error messages: Include context about operation
+- Wrap third-party APIs: Minimize dependencies and normalize exceptions
+- Special case pattern: Create special case objects for common scenarios
+
+BOUNDARIES
+----------
+- Using third-party code: Learn and test boundaries
+- Exploring and learning boundaries: Write learning tests
+- Learning tests are better than free: Verify library still works after update
+- Using code that doesn't exist yet: Define interfaces for missing code
+- Clean boundaries: Use adapters to convert between your and their interfaces
+- Avoid letting too much code know about boundary details
+
+CLASSES
+-------
+- Organization: Public static constants, private static, private instance, public methods
+- Classes should be small: Measure by responsibilities, not lines
+- Single Responsibility Principle: One reason to change
+- Cohesion: Classes should have small number of instance variables
+- Maintaining cohesion results in many small classes
+- Organizing for change: Classes open for extension, closed for modification
+- Isolate from change: Depend on abstractions not concrete details
+
+SYSTEMS
+-------
+- Separate construction from use: Main separates construction from usage
+- Dependency Injection: Separate object construction from usage
+- Scaling up: Software systems are unique compared to physical systems
+- Cross-cutting concerns: Use aspect-oriented approaches
+- Test drive the system architecture: Avoid Big Design Up Front (BDUF)
+- Optimize decision making: Delay decisions until last responsible moment
+- Use standards wisely when they add demonstrable value
+- Domain-Specific Languages: Minimal scripting for domain logic
+
+EMERGENCE
+---------
+Simple Design Rules (in priority order):
+1. Runs all tests: System must be verifiable
+2. Contains no duplication: DRY principle
+3. Expresses intent of programmer: Clear code
+4. Minimizes number of classes and methods: Balance with other rules
+
+CONCURRENCY
+-----------
+- Keep concurrency code separate from other code
+- Limit scope of data: Use synchronized sections
+- Use copies of data: Avoid sharing when possible
+- Threads should be independent: Minimize shared data
+- Know execution models: Producer-consumer, readers-writers, dining philosophers
+- Beware dependencies between synchronized methods: Can cause deadlocks
+- Keep synchronized sections small: Minimize critical sections
+- Shutdown code is hard: Think about it early
+- Testing threaded code: Treat spurious failures as threading issues
+- Get non-threaded code working first
+- Make threaded code pluggable and tunable
+- Run with more threads than processors: Expose timing issues
+
+REFACTORING
+-----------
+- Boy Scout Rule: Leave code cleaner than you found it
+- Continuous improvement: Small changes compound over time
+- Red-Green-Refactor: Make it fail, make it work, make it better
+- Extract methods: Pull complex logic into well-named functions
+- Extract classes: When class has multiple responsibilities
+- Rename for clarity: Names should reveal intent
+- Remove dead code: Delete unused code
+- Simplify conditionals: Extract complex conditions into functions
+- Replace magic numbers with constants
+- Eliminate duplication: Abstract common patterns

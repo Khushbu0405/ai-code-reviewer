@@ -1,0 +1,86 @@
+PEP 8 - PYTHON STYLE GUIDE SUMMARY
+==================================
+
+INDENTATION & FORMATTING
+-------------------------
+- Use 4 spaces per indentation level (never tabs)
+- Maximum line length: 79 characters for code, 72 for comments/docstrings
+- Continuation lines should align wrapped elements vertically or use hanging indent
+- Blank lines: 2 before top-level functions/classes, 1 before methods inside classes
+- Always use UTF-8 encoding
+- One statement per line (avoid semicolons)
+
+IMPORTS
+-------
+- Imports should be on separate lines
+- Order: standard library, third-party, local imports (separated by blank lines)
+- Use absolute imports when possible
+- Avoid wildcard imports (from module import *)
+- Group imports alphabetically within each section
+
+WHITESPACE
+----------
+- No trailing whitespace
+- Surround operators with single space: x = y + 1
+- No space immediately inside parentheses, brackets, or braces: func(x, y)
+- No space before comma, semicolon, colon: items[1:3]
+- Space after comma, semicolon, colon (except at end of line)
+- No space around = when used for keyword arguments: func(param=value)
+
+NAMING CONVENTIONS
+------------------
+- Functions, variables, attributes: lowercase_with_underscores
+- Classes: CapitalizedWords (PascalCase)
+- Constants: UPPERCASE_WITH_UNDERSCORES
+- Private attributes/methods: _leading_underscore
+- Avoid single-letter names except for counters/iterators (i, j, k)
+- Never use l, O, or I as single-letter names (look like 1, 0)
+
+COMMENTS & DOCSTRINGS
+---------------------
+- Comments should be complete sentences with proper capitalization
+- Use inline comments sparingly
+- Update comments when code changes
+- Block comments should be indented to the same level as code
+- All public modules, functions, classes, methods need docstrings
+- Docstrings use triple double quotes: """Like this."""
+- One-line docstrings on single line, multi-line docstrings have summary then details
+
+EXPRESSIONS & STATEMENTS
+-------------------------
+- Use 'is' and 'is not' for None comparisons: if x is None
+- Use 'not in' for membership tests: if key not in dict
+- Don't compare boolean values to True/False using ==
+- Always use def for functions, not lambda assignments
+- Derive exceptions from Exception class
+- Be specific with exception catching
+
+STRING QUOTES
+-------------
+- Single and double quotes are equivalent, be consistent
+- Use triple quotes for multi-line strings
+- Prefer """ for docstrings
+
+TYPE ANNOTATIONS
+----------------
+- Use type hints for function signatures when beneficial
+- Follow PEP 484 conventions
+- Use typing module for complex types
+
+BEST PRACTICES
+--------------
+- Avoid bare except: clauses
+- Limit use of from __future__ import
+- Use str.startswith() and str.endswith() instead of string slicing
+- Use ''.join() for concatenating strings in loops
+- Use isinstance() instead of type() for type checking
+- Return None explicitly when function has no return value
+
+PROGRAMMING RECOMMENDATIONS
+----------------------------
+- Code should be written in a way that doesn't disadvantage other implementations (PyPy, Jython, etc.)
+- Use is not for singleton comparisons (None, True, False)
+- Always use a def statement instead of lambda for assignment
+- Context managers (with statement) for resource management
+- Use string methods instead of string module
+- Use ''.startswith() and ''.endswith() instead of string slicing for prefixes/suffixes

@@ -1,0 +1,168 @@
+PYTHON BEST PRACTICES SUMMARY
+=============================
+
+CODE ORGANIZATION
+-----------------
+- One class per file for large classes, multiple small related classes acceptable
+- Group related functions into modules
+- Use packages to organize related modules
+- Keep module size reasonable (typically under 500 lines)
+- Organize imports: standard library, third-party, local
+- Place module docstring at the top after shebang/encoding
+
+FUNCTION DESIGN
+---------------
+- Functions should do one thing and do it well (Single Responsibility)
+- Keep functions short (ideally under 20-30 lines)
+- Use descriptive names that indicate what the function does
+- Limit number of parameters (3-4 is ideal, more suggests refactoring)
+- Use keyword arguments for optional parameters
+- Return early to avoid deep nesting
+- Avoid side effects when possible (pure functions)
+- Document parameters, return values, and exceptions in docstring
+
+ERROR HANDLING
+--------------
+- Use exceptions rather than return codes
+- Be specific with exception types - avoid bare except:
+- Catch specific exceptions you can handle
+- Use try/except blocks around minimal code
+- Clean up resources in finally block or use context managers
+- Create custom exceptions for domain-specific errors
+- Include error context in exception messages
+- Log exceptions appropriately
+- Never silence exceptions without logging
+- Use else clause in try/except for code that should run if no exception
+
+VARIABLE NAMING
+---------------
+- Use meaningful, pronounceable names
+- Avoid abbreviations unless very common (id, db, http)
+- Boolean variables: use is_, has_, can_ prefixes
+- Collections: use plural nouns (users, items, records)
+- Avoid single-letter names except loop counters
+- Use UPPERCASE for constants
+- Private attributes start with single underscore
+- Avoid magic numbers; use named constants
+
+DATA STRUCTURES
+---------------
+- Use appropriate built-in types (list, dict, set, tuple)
+- Use named tuples for simple immutable data
+- Use dataclasses for data containers (Python 3.7+)
+- Use sets for membership testing and uniqueness
+- Use defaultdict to simplify dictionary logic
+- Use Counter for counting occurrences
+- Use deque for queue operations
+- Understand list vs generator trade-offs
+
+PERFORMANCE
+-----------
+- Profile before optimizing
+- Use built-in functions and methods (they're optimized C code)
+- List comprehensions faster than loops for simple operations
+- Use generators for large datasets
+- Avoid string concatenation in loops (use join)
+- Use local variables when possible (faster lookup)
+- Minimize function calls in inner loops
+- Use appropriate data structures (sets for membership, dicts for lookup)
+- Cache expensive computations with lru_cache decorator
+- Use slots for classes with many instances
+
+READABILITY
+-----------
+- Code is read more than written
+- Explicit is better than implicit
+- Simple is better than complex
+- Flat is better than nested
+- Use whitespace to improve readability
+- Avoid deep nesting (max 3-4 levels)
+- Break long expressions into multiple lines
+- Use meaningful variable names over comments
+- Extract complex conditions into named boolean variables
+- Use early returns to reduce nesting
+
+DOCUMENTATION
+-------------
+- Write docstrings for all public modules, functions, classes, methods
+- Keep docstrings up to date with code changes
+- Use Google or NumPy docstring format consistently
+- Include examples in docstrings for complex functions
+- Document exceptions that can be raised
+- Document parameter types and return types
+- Write comments for "why" not "what"
+- Use TODO comments for incomplete implementations
+- Keep README updated with setup and usage instructions
+
+TESTING
+-------
+- Write tests alongside development (TDD when appropriate)
+- Aim for high test coverage (80%+ for critical code)
+- Test edge cases and error conditions
+- Use descriptive test names that explain what's being tested
+- One assertion per test when possible
+- Use fixtures for test data setup
+- Mock external dependencies
+- Write integration tests for system interactions
+- Keep tests independent and isolated
+- Run tests automatically (CI/CD)
+
+DEPENDENCY MANAGEMENT
+---------------------
+- Use virtual environments (venv, virtualenv, conda)
+- Pin dependency versions in requirements.txt
+- Separate dev and production dependencies
+- Regularly update dependencies for security
+- Minimize number of dependencies
+- Review dependencies before adding (maintenance, license, size)
+- Use pip-tools or poetry for dependency resolution
+
+VERSION CONTROL
+---------------
+- Commit early and often with meaningful messages
+- One logical change per commit
+- Write clear commit messages (imperative mood)
+- Use branches for features and bug fixes
+- Keep master/main branch stable
+- Review code before merging (pull requests)
+- Tag releases with semantic versioning
+- Include .gitignore for Python projects
+
+SECURITY
+--------
+- Never hardcode secrets (use environment variables or secrets management)
+- Validate all user inputs
+- Use parameterized queries to prevent SQL injection
+- Escape output to prevent XSS
+- Use HTTPS for network communication
+- Keep dependencies updated for security patches
+- Use static security analysis tools (bandit)
+- Implement proper authentication and authorization
+- Log security events
+- Follow principle of least privilege
+
+MAINTAINABILITY
+---------------
+- Write self-documenting code
+- Avoid premature optimization
+- Refactor regularly to reduce technical debt
+- Use design patterns appropriately
+- Follow SOLID principles
+- Keep coupling low and cohesion high
+- Write modular, reusable code
+- Use type hints for better IDE support
+- Set up linting and formatting tools
+- Automate repetitive tasks
+
+PYTHONIC IDIOMS
+---------------
+- Use enumerate instead of range(len(sequence))
+- Use zip to iterate over multiple sequences
+- Use items() for dictionary iteration
+- Use context managers (with statement)
+- Use list/dict/set comprehensions appropriately
+- Leverage unpacking: a, b = b, a for swap
+- Use truthiness checks: if items: instead of if len(items) > 0:
+- Use get() method for dictionaries with defaults
+- Chain comparisons: if 0 < x < 10:
+- Use any() and all() for boolean checks

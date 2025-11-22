@@ -1,0 +1,166 @@
+GOOGLE PYTHON STYLE GUIDE SUMMARY
+=================================
+
+PYTHON LANGUAGE RULES
+---------------------
+
+Imports:
+- Use import statements for packages and modules only, not individual classes/functions
+- Imports should always use absolute names: from package import module
+- Do not use relative imports
+- Avoid circular dependencies
+
+Packages:
+- Import each module using full pathname location
+- All new code should import using full package names
+
+Exceptions:
+- Use built-in exception classes when possible
+- Never use catch-all except: statements
+- Minimize amount of code in try/except block
+- Use finally clause to execute cleanup code
+- Re-raise caught exceptions when appropriate
+
+Global Variables:
+- Avoid global variables
+- Module-level constants are acceptable: MAX_SIZE = 100
+- If needed, declare at module level and make internal by prepending _
+
+Nested/Local/Inner Classes and Functions:
+- Acceptable when used to close over local variables
+- Avoid nested functions when they can be module-level
+
+Comprehensions & Generator Expressions:
+- Okay for simple cases
+- Multiple for clauses or filter expressions are not permitted
+- If complex, use traditional loops
+
+Default Iterators and Operators:
+- Use default iterators and operators for types that support them
+- Prefer: for key in dict: over for key in dict.keys():
+- Use in operator for membership testing
+
+Generators:
+- Use generators for lazy evaluation
+- Yield instead of returning lists
+- Document that it returns an iterator
+
+Lambda Functions:
+- Okay for one-liners
+- If code is longer than 60-80 chars, better to define as regular function
+
+Conditional Expressions:
+- Okay for simple cases: x = 'yes' if condition else 'no'
+- Each portion should fit on one line
+
+Default Argument Values:
+- Acceptable in most cases
+- Never use mutable objects as default values
+- Use None as default and create object in function body
+
+Properties:
+- Use @property decorator for accessing/setting data attributes
+- Properties should be simple and straightforward
+- Follow Get/Set method rules if logic is complex
+
+True/False Evaluations:
+- Use implicit false when possible: if not users:
+- Never compare boolean values with == or !=
+- For integers, implicit false is risky; prefer explicit comparison
+
+Deprecated Language Features:
+- Use string methods instead of string module
+- Use function call syntax for exceptions
+- Use list comprehensions over filter/map when suitable
+
+Lexical Scoping:
+- Okay to use nested functions
+- Be clear about variable scope
+
+Function and Method Decorators:
+- Use judiciously
+- Avoid @staticmethod; use module-level functions
+- Use @classmethod only when needed for class-specific operations
+
+Threading:
+- Use Queue module for thread communication
+- Use threading.Lock, RLock, Condition for synchronization
+- Prefer higher-level constructs from concurrent.futures
+
+Power Features:
+- Avoid metaclasses, access to bytecode, reflection
+- Use standard language features instead
+
+PYTHON STYLE RULES
+------------------
+
+Line Length:
+- Maximum 80 characters
+- Exceptions: long imports, URLs, pathnames
+
+Indentation:
+- 4 spaces, no tabs
+- Continuation lines: 4 additional spaces
+
+Blank Lines:
+- Two blank lines between top-level definitions
+- One blank line between method definitions
+- Use blank lines sparingly inside functions
+
+Whitespace:
+- No trailing whitespace
+- Follow standard typographic rules for spaces around punctuation
+
+Shebang Line:
+- Use #!/usr/bin/env python3 for executable scripts
+
+Comments and Docstrings:
+- Module docstring at top describing contents
+- All functions and methods need docstrings
+- Classes need docstrings describing purpose
+- Docstrings format: Google style with Args, Returns, Raises sections
+- Inline comments should be complete sentences
+- TODO comments: TODO(username): Description
+
+Strings:
+- Use f-strings or format() for formatting
+- Avoid + for concatenation in loops
+- Use """ for docstrings
+- Be consistent with single vs double quotes
+
+Naming:
+- module_name, package_name
+- ClassName, ExceptionName
+- function_name, method_name
+- CONSTANT_NAME
+- _private_name
+- __double_leading_underscore (name mangling)
+- Avoid single character names except counters
+
+Main:
+- All code should be guarded with if __name__ == '__main__':
+- Main functionality should be in main() function
+
+Function Length:
+- Prefer small and focused functions
+- Long functions acceptable if logical and readable
+- No hard limit, use judgment
+
+Type Annotations:
+- Use for public APIs
+- Improves code clarity and enables better tooling
+- Follow PEP 484 conventions
+
+FILES AND SOCKETS
+-----------------
+- Explicitly close files and sockets
+- Use with statement for automatic cleanup
+- Recommended for any object supporting context management
+
+TESTING
+-------
+- Use unittest or pytest framework
+- Test file names should start with test_
+- Use descriptive test names
+- Keep tests simple and focused
+- Mock external dependencies

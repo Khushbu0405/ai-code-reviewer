@@ -1,0 +1,235 @@
+PYTHON SECURITY GUIDELINES
+==========================
+
+INPUT VALIDATION
+----------------
+- Never trust user input - validate all data from external sources
+- Use whitelist validation when possible (allowed values/patterns)
+- Sanitize inputs before processing
+- Set length limits on string inputs
+- Validate data types explicitly
+- Use regex carefully - avoid catastrophic backtracking
+- Validate file uploads: check type, size, extension
+- Reject rather than sanitize when possible
+- Validate on server side, never rely solely on client validation
+- Use type hints and validation libraries (pydantic, marshmallow)
+
+INJECTION ATTACKS
+-----------------
+SQL Injection:
+- Always use parameterized queries or ORM
+- Never concatenate user input into SQL strings
+- Use prepared statements
+- Escape special characters if concatenation unavoidable
+- Limit database permissions to minimum required
+
+Command Injection:
+- Avoid using os.system(), subprocess with shell=True
+- If shell commands needed, use subprocess with list arguments
+- Validate and sanitize all inputs to shell commands
+- Use whitelist of allowed commands
+- Never pass user input directly to eval(), exec(), or compile()
+
+Code Injection:
+- Never use eval() or exec() with user input
+- Avoid pickle with untrusted data (use JSON instead)
+- Be careful with __import__ and importlib
+- Don't use compile() with user strings
+- Validate template inputs to prevent template injection
+
+AUTHENTICATION & AUTHORIZATION
+-------------------------------
+- Use established authentication libraries (OAuth, JWT, etc.)
+- Never store passwords in plain text
+- Use strong hashing algorithms (bcrypt, argon2, scrypt)
+- Add salt to password hashes
+- Implement account lockout after failed attempts
+- Use multi-factor authentication for sensitive operations
+- Session management: Generate strong random session IDs
+- Invalidate sessions on logout
+- Implement session timeout for inactive users
+- Use HTTPS only for authentication
+- Implement proper authorization checks
+- Follow principle of least privilege
+- Don't rely on client-side access control
+
+SENSITIVE DATA HANDLING
+-----------------------
+- Never hardcode secrets (passwords, API keys, tokens)
+- Use environment variables or secrets management systems
+- Encrypt sensitive data at rest and in transit
+- Use strong encryption algorithms (AES-256, RSA)
+- Manage encryption keys securely
+- Don't log sensitive information (passwords, tokens, credit cards)
+- Mask sensitive data in logs and error messages
+- Use secure random number generation (secrets module)
+- Clear sensitive data from memory when done
+- Implement data retention policies
+- Use secure file permissions
+- Sanitize data before displaying to users
+
+CRYPTOGRAPHY
+------------
+- Use well-tested libraries (cryptography, PyCryptodome)
+- Don't implement your own crypto algorithms
+- Use strong algorithms: AES-256, RSA-2048+, SHA-256+
+- Generate cryptographically secure random numbers (secrets module)
+- Use proper key derivation functions (PBKDF2, bcrypt, scrypt)
+- Implement proper initialization vectors (IV) for encryption
+- Use authenticated encryption (GCM, ChaCha20-Poly1305)
+- Keep cryptographic libraries updated
+- Rotate keys regularly
+- Store keys securely, separate from encrypted data
+
+WEB APPLICATION SECURITY
+-------------------------
+Cross-Site Scripting (XSS):
+- Escape all user-generated content before displaying
+- Use templating engines that auto-escape by default
+- Set Content-Security-Policy headers
+- Validate and sanitize HTML input
+- Use HTTPOnly and Secure flags on cookies
+
+Cross-Site Request Forgery (CSRF):
+- Use CSRF tokens for state-changing operations
+- Verify tokens on server side
+- Use SameSite cookie attribute
+- Check Referer header as additional validation
+
+Security Headers:
+- Set X-Content-Type-Options: nosniff
+- Set X-Frame-Options: DENY or SAMEORIGIN
+- Set Strict-Transport-Security for HTTPS
+- Set Content-Security-Policy
+- Remove or obscure X-Powered-By header
+
+DEPENDENCY MANAGEMENT
+---------------------
+- Keep all dependencies updated
+- Monitor for security vulnerabilities (safety, snyk)
+- Use virtual environments to isolate dependencies
+- Pin dependency versions in requirements.txt
+- Review dependencies before adding to project
+- Use official package repositories (PyPI)
+- Verify package integrity (hashes)
+- Minimize number of dependencies
+- Remove unused dependencies
+- Audit transitive dependencies
+- Use tools like pip-audit or safety check
+
+FILE OPERATIONS
+---------------
+- Validate file paths to prevent directory traversal
+- Don't allow user-controlled file paths
+- Use absolute paths and validate they're in expected directory
+- Set proper file permissions (chmod)
+- Don't trust file extensions - validate content
+- Scan uploaded files for malware
+- Limit file upload sizes
+- Store uploaded files outside web root
+- Use secure temporary file creation (tempfile module)
+- Clean up temporary files
+- Be careful with file operations in loops (DoS risk)
+
+XML & DESERIALIZATION
+---------------------
+- Disable XML external entity processing (XXE attacks)
+- Use defusedxml library for XML parsing
+- Avoid pickle for untrusted data
+- Use JSON for data serialization when possible
+- Validate deserialized objects
+- Use safe_load with YAML (not load)
+- Set limits on data size for parsing
+
+API SECURITY
+------------
+- Use HTTPS/TLS for all API endpoints
+- Implement rate limiting to prevent abuse
+- Use API keys or tokens for authentication
+- Validate and sanitize all API inputs
+- Return appropriate HTTP status codes
+- Don't expose sensitive info in error messages
+- Implement request signing for sensitive operations
+- Use versioning for API backwards compatibility
+- Log API access for audit trail
+- Implement CORS properly for web APIs
+- Validate Content-Type headers
+- Set timeouts for external API calls
+
+ERROR HANDLING
+--------------
+- Don't expose stack traces to users
+- Log errors securely with sufficient context
+- Use custom error pages for production
+- Don't reveal system information in errors
+- Handle exceptions gracefully
+- Avoid generic error messages that aid attackers
+- Log security-relevant events (failed logins, access violations)
+- Implement centralized error handling
+- Sanitize error messages before displaying
+
+SECURE CODING PRACTICES
+------------------------
+- Follow principle of least privilege
+- Fail securely: Default to deny access
+- Don't trust client-side validation
+- Validate on server side
+- Use security linters (bandit, pylint with security plugins)
+- Perform code reviews with security focus
+- Test for common vulnerabilities (OWASP Top 10)
+- Keep Python runtime updated
+- Use latest stable Python version
+- Disable debug mode in production
+- Remove development/test code before deployment
+
+REGULAR EXPRESSIONS
+-------------------
+- Avoid catastrophic backtracking patterns
+- Set timeouts for regex operations
+- Don't use user input directly in regex patterns
+- Test regex with malicious inputs
+- Use re2 library for untrusted input
+- Keep regex patterns simple
+- Document complex regex patterns
+
+LOGGING & MONITORING
+--------------------
+- Log security-relevant events
+- Don't log sensitive data (passwords, tokens, PII)
+- Use appropriate log levels
+- Include timestamp, user, action in logs
+- Protect log files with proper permissions
+- Monitor logs for suspicious activity
+- Implement intrusion detection
+- Alert on security events
+- Rotate logs regularly
+- Securely delete old logs
+
+THIRD-PARTY INTEGRATIONS
+------------------------
+- Validate all data from external sources
+- Use HTTPS for external API calls
+- Implement timeout for external requests
+- Handle API failures gracefully
+- Don't trust external data format
+- Implement retry logic with exponential backoff
+- Validate SSL/TLS certificates
+- Use connection pooling securely
+- Monitor third-party service health
+
+TESTING & SECURITY AUDITING
+----------------------------
+- Write security tests
+- Test authentication and authorization
+- Test input validation thoroughly
+- Fuzz test inputs
+- Perform penetration testing
+- Use static analysis tools (bandit, semgrep)
+- Use dynamic analysis tools
+- Conduct regular security audits
+- Test for OWASP Top 10 vulnerabilities
+- Review security of dependencies
+- Test error handling paths
+- Verify security headers
+- Test session management
+- Test encryption implementation

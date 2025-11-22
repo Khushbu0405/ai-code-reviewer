@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Python code reviewer - Get instant feedback on your code">
+    <title>AI Code Reviewer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .header h1 {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .header .badge {
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .code-input-section {
+            margin-bottom: 2rem;
+        }
+        
+        .code-textarea {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 300px;
+        }
+        
+        .code-textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.1);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-review {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex: 1;
+        }
+        
+        .btn-review:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-review:active {
+            transform: translateY(0);
+        }
+        
+        .btn-review:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-clear {
+            background: #f1f5f9;
+            color: #475569;
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-clear:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+        
+        .result-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        .result-box {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            min-height: 200px;
+            max-height: 600px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+        
+        .result-box pre {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        
+        /* Tab Styling */
+        .nav-tabs {
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .nav-tabs .nav-link {
+            color: #64748b;
+            font-weight: 500;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+            border: none;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            padding-top: 1rem;
+        }
+        
+        /* Static Analysis Tool Sections */
+        .analysis-tool-result {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .analysis-tool-result h6 {
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .analysis-tool-result pre {
+            margin-bottom: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 13px;
+        }
+        
+        .best-practice-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #10b981;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .best-practice-item h6 {
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .best-practice-item .practice-content {
+            color: #475569;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .best-practice-item .practice-source {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .loading-spinner.show {
+            display: block;
+        }
+        
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: 0.3rem;
+            color: var(--primary-color);
+        }
+        
+        .error-alert {
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .error-alert.show {
+            display: block;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1>
+                    <i class="bi bi-code-square text-primary"></i>
+                    AI Code Reviewer
+                </h1>
+                <p>Get instant AI-powered feedback on your Python code</p>
+                <span class="badge">Powered by AI</span>
+            </div>
+            
+            <!-- Error Alert -->
+            <div id="errorAlert" class="alert alert-danger alert-dismissible fade show error-alert" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Error:</strong> <span id="errorMessage"></span>
+                <button type="button" class="btn-close" onclick="hideError()"></button>
+            </div>
+            
+            <!-- Code Input Section -->
+            <div class="code-input-section">
+                <label for="codeInput" class="form-label fw-bold">
+                    <i class="bi bi-file-code me-2"></i>Enter Your Python Code
+                </label>
+                <textarea 
+                    id="codeInput" 
+                    class="form-control code-textarea" 
+                    placeholder="# Paste your Python code here&#10;def example():&#10;    return 'Hello, World!'&#10;&#10;result = example()&#10;print(result)"
+                    rows="15"
+                ></textarea>
+                <div class="form-text">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Paste your Python code above and click "Review Code" to get AI feedback
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="reviewBtn" class="btn btn-primary btn-review" onclick="reviewCode()">
+                    <i class="bi bi-stars me-2"></i>Review Code
+                </button>
+                <button class="btn btn-clear" onclick="clearAll()">
+                    <i class="bi bi-trash me-2"></i>Clear
+                </button>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Analyzing your code with AI...</p>
+            </div>
+            
+            <!-- Result Section with Tabs -->
+            <div id="resultSection" class="result-section">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clipboard-check text-success me-2"></i>Code Review Results
+                    </h5>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="copyActiveTab(event)">
+                        <i class="bi bi-clipboard me-1"></i>Copy
+                    </button>
+                </div>
+                
+                <!-- Bootstrap Tabs -->
+                <ul class="nav nav-tabs mb-3" id="resultTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="ai-review-tab" data-bs-toggle="tab" data-bs-target="#ai-review" type="button" role="tab" aria-controls="ai-review" aria-selected="true">
+                            <i class="bi bi-stars me-2"></i>AI Review
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="static-analysis-tab" data-bs-toggle="tab" data-bs-target="#static-analysis" type="button" role="tab" aria-controls="static-analysis" aria-selected="false">
+                            <i class="bi bi-tools me-2"></i>Static Analysis
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Tab Content -->
+                <div class="tab-content" id="resultTabsContent">
+                    <!-- AI Review Tab -->
+                    <div class="tab-pane fade show active" id="ai-review" role="tabpanel" aria-labelledby="ai-review-tab">
+                        <div id="aiReviewBox" class="result-box"></div>
+                    </div>
+                    
+                    <!-- Static Analysis Tab -->
+                    <div class="tab-pane fade" id="static-analysis" role="tabpanel" aria-labelledby="static-analysis-tab">
+                        <div id="staticAnalysisBox" class="result-box"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <div class="stat-label">Fast Analysis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <div class="stat-label">Secure & Private</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="stat-label">AI-Powered</div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="text-center mt-4 text-muted">
+                <small>
+                    <i class="bi bi-info-circle me-1"></i>
+                    Level-3 RAG AI Code Reviewer | Built with FastAPI & Bootstrap 5
+                </small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
